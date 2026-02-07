@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, My Love 🌹</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-dark: #8b1e3f;
+            --rose-medium: #c73e5d;
+            --rose-light: #ffd6e0;
+            --cream: #fffbf5;
+            --gold: #d4af37;
+            --sage: #9caf88;
+            --text-dark: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
+            background: var(--cream);
+            color: var(--text-dark);
+            cursor: default;
+        }
+
+        /* Slide Container */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Background Decorative Elements */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, var(--rose-light) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-petal 15s infinite ease-in-out;
+        }
+
+        @keyframes float-petal {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, -100px) rotate(90deg);
+            }
+            50% {
+                transform: translate(200px, 50px) rotate(180deg);
+            }
+            75% {
+                transform: translate(50px, -50px) rotate(270deg);
+            }
+        }
+
+        /* Intro Slide */
+        #intro {
+            background: linear-gradient(135deg, #fff4f4 0%, #ffe8e8 50%, #fff9f0 100%);
+        }
+
+        .intro-content {
+            max-width: 700px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--rose-dark);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .intro-rose-icon {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .intro-line {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .intro-line:nth-child(3) { animation-delay: 0.9s; }
+        .intro-line:nth-child(4) { animation-delay: 1.2s; }
+        .intro-line:nth-child(5) { animation-delay: 1.5s; }
+        .intro-line:nth-child(6) { animation-delay: 1.8s; }
+
+        .intro-line.highlight {
+            font-style: italic;
+            color: var(--rose-medium);
+            font-weight: 400;
+        }
+
+        .tap-hint {
+            margin-top: 3rem;
+            font-size: 1.1rem;
+            color: var(--rose-medium);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 2.1s, pulse 2s ease-in-out infinite 3s;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+
+        /* Roses Slide */
+        #roses {
+            background: linear-gradient(180deg, #fff9f0 0%, #ffe8e8 50%, #fff4f4 100%);
+        }
+
+        .roses-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .roses-header {
+            margin-bottom: 5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .roses-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--rose-dark);
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .roses-header p {
+            font-size: 1.4rem;
+            color: var(--rose-medium);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+        }
+
+        .roses-container {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            perspective: 1000px;
+        }
+
+        .rose-item {
+            cursor: pointer;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            opacity: 0;
+            animation: roseAppear 0.8s ease forwards;
+        }
+
+        .rose-item:nth-child(1) { animation-delay: 0.6s; }
+        .rose-item:nth-child(2) { animation-delay: 0.9s; }
+        .rose-item:nth-child(3) { animation-delay: 1.2s; }
+
+        @keyframes roseAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .rose-item:hover {
+            transform: translateY(-15px) scale(1.1);
+        }
+
+        .rose-item:active {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .rose-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .rose-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(199, 62, 93, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .rose-item:hover .rose-glow {
+            opacity: 1;
+        }
+
+        .rose {
+            font-size: 10rem;
+            filter: drop-shadow(0 10px 30px rgba(139, 30, 63, 0.3));
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .rose-label {
+            margin-top: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--rose-dark);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 42, 42, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fffbf5 0%, #fff4f4 100%);
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(139, 30, 63, 0.3);
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-rose {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            animation: roseRotate 20s linear infinite;
+        }
+
+        @keyframes roseRotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--rose-dark);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .modal-message {
+            color: var(--text-dark);
+            font-size: 1.4rem;
+            line-height: 1.9;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, var(--rose-medium) 0%, var(--rose-dark) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(139, 30, 63, 0.3);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .close-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(139, 30, 63, 0.5);
+        }
+
+        .close-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatHeart 3s ease-out forwards;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-150vh) rotate(180deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .intro-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .intro-line {
+                font-size: 1.2rem;
+            }
+
+            .tap-hint {
+                font-size: 0.9rem;
+            }
+
+            .roses-header h2 {
+                font-size: 2.5rem;
+            }
+
+            .roses-header p {
+                font-size: 1.1rem;
+            }
+
+            .rose {
+                font-size: 6rem;
+            }
+
+            .roses-container {
+                gap: 2rem;
+            }
+
+            .rose-label {
+                font-size: 1rem;
+            }
+
+            .modal-content {
+                padding: 2.5rem 2rem;
+            }
+
+            .modal-title {
+                font-size: 2rem;
+            }
+
+            .modal-message {
+                font-size: 1.1rem;
+            }
+
+            .modal-rose {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Custom cursor effect on roses slide */
+        #roses.active {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><text y="20" font-size="20">🌹</text></svg>'), auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Decorations -->
+    <div class="bg-decoration">
+        <div class="petal" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+        <div class="petal" style="top: 70%; left: 80%; animation-delay: 3s;"></div>
+        <div class="petal" style="top: 30%; left: 70%; animation-delay: 6s;"></div>
+        <div class="petal" style="top: 60%; left: 20%; animation-delay: 9s;"></div>
+        <div class="petal" style="top: 85%; left: 50%; animation-delay: 12s;"></div>
+    </div>
+
+    <div class="slides-container">
+        <!-- Intro Slide -->
+        <div id="intro" class="slide active" onclick="goToRoses()">
+            <div class="intro-content">
+                <div class="intro-rose-icon">🌹</div>
+                <h1>Happy Rose Day</h1>
+                <p class="intro-line">It could have been a physical rose</p>
+                <p class="intro-line">if you were here...</p>
+                <p class="intro-line">But since you're not,</p>
+                <p class="intro-line">here's a digital one instead.</p>
+                <p class="intro-line highlight">Also a good practice run</p>
+                <p class="intro-line highlight">for the long distance ahead.</p>
+                <div class="tap-hint">Tap anywhere to continue ✨</div>
+            </div>
+        </div>
+
+        <!-- Roses Slide -->
+        <div id="roses" class="slide">
+            <div class="roses-content">
+                <div class="roses-header">
+                    <h2>Three Roses</h2>
+                    <p>Each one has something I appreciate about you</p>
+                </div>
+                <div class="roses-container">
+                    <div class="rose-item" onclick="showMessage(1)">
+                        <div class="rose-wrapper">
+                            <div class="rose-glow"></div>
+                            <div class="rose">🌹</div>
+                        </div>
+                        <div class="rose-label">First</div>
+                    </div>
+                    <div class="rose-item" onclick="showMessage(2)">
+                        <div class="rose-wrapper">
+                            <div class="rose-glow"></div>
+                            <div class="rose">🌹</div>
+                        </div>
+                        <div class="rose-label">Second</div>
+                    </div>
+                    <div class="rose-item" onclick="showMessage(3)">
+                        <div class="rose-wrapper">
+                            <div class="rose-glow"></div>
+                            <div class="rose">🌹</div>
+                        </div>
+                        <div class="rose-label">Third</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-content">
+            <div class="modal-rose">🌹</div>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <p class="modal-message" id="modalMessage"></p>
+            <button class="close-btn" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        const messages = {
+            1: {
+                title: "Your Smile",
+                message: "I really appreciate how your smile can brighten up any moment. Even when we're apart, thinking about it makes things feel a bit lighter. It's one of those things that just stays with me."
+            },
+            2: {
+                title: "Your Thoughtfulness",
+                message: "The way you notice the small things and care about people around you is something special. It's genuinely inspiring and makes me appreciate having you in my life."
+            },
+            3: {
+                title: "Looking Forward",
+                message: "Distance will be an interesting challenge, but I'm glad we're taking it on together. Excited for all the experiences we'll share - the adventures, the laughs, and everything in between."
+            }
+        };
+
+        function goToRoses() {
+            const intro = document.getElementById('intro');
+            const roses = document.getElementById('roses');
+            
+            intro.classList.remove('active');
+            setTimeout(() => {
+                roses.classList.add('active');
+            }, 100);
+        }
+
+        function showMessage(num) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modalTitle');
+            const message = document.getElementById('modalMessage');
+
+            title.textContent = messages[num].title;
+            message.textContent = messages[num].message;
+            modal.classList.add('show');
+
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => createHeart(), i * 150);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target === document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💕', '💖', '💗'][Math.floor(Math.random() * 4)];
+            heart.style.left = (Math.random() * 80 + 10) + '%';
+            heart.style.top = (Math.random() * 20 + 40) + '%';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        // Prevent accidental back navigation
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('modal').classList.contains('show')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
